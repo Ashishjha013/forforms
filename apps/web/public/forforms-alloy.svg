@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <linearGradient id="alloy" x1="75" y1="28" x2="181" y2="211" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#d8ecff"/>
+      <stop offset=".28" stop-color="#7589aa"/>
+      <stop offset=".53" stop-color="#25344e"/>
+      <stop offset=".75" stop-color="#a6bad5"/>
+      <stop offset="1" stop-color="#4c5976"/>
+    </linearGradient>
+    <linearGradient id="enamel" x1="97" y1="78" x2="146" y2="193" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffb3ba"/>
+      <stop offset=".27" stop-color="#f4516c"/>
+      <stop offset=".65" stop-color="#a91d42"/>
+      <stop offset="1" stop-color="#420f2c"/>
+    </linearGradient>
+    <g id="leg-bank" stroke-linecap="round" stroke-linejoin="round">
+      <path id="legs" d="M116 108 85 76 57 42 29 77M107 116 69 97 34 99 14 137M105 126 66 122 37 148 26 183M110 137 81 151 64 187 63 220"/>
+      <use href="#legs" stroke="#121a2c" stroke-width="14"/>
+      <use href="#legs" stroke="url(#alloy)" stroke-width="8"/>
+      <path d="m84 75-24-29m8 52-32 2m31 23-27 24m43 5-17 34" stroke="#f56c86" stroke-width="3"/>
+      <path d="m82 75 31 33m-43-9 35 18m-39 7 36 3m-21 26 27-14" stroke="#e1efff" stroke-opacity=".68" stroke-width="2"/>
+      <g fill="#26354d" stroke="#a9bdd8" stroke-width="1.7">
+        <circle cx="85" cy="76" r="4.7"/>
+        <circle cx="69" cy="97" r="4.7"/>
+        <circle cx="66" cy="122" r="4.7"/>
+        <circle cx="81" cy="151" r="4.7"/>
+      </g>
+    </g>
+  </defs>
+  <use href="#leg-bank"/>
+  <use href="#leg-bank" transform="translate(256) scale(-1 1)"/>
+  <path d="M128 126c-22 0-38 17-37 39 1 23 16 40 37 54 21-14 36-31 37-54 1-22-15-39-37-39Z" fill="url(#enamel)" stroke="#202a40" stroke-width="5"/>
+  <path d="M128 137 154 156 147 185 128 206 109 185 102 156 128 137Z" fill="#f9637f" fill-opacity=".24" stroke="#ffb4c3" stroke-opacity=".45"/>
+  <path d="M128 138v68m-26-50 26 16 26-16m-45 29 19-13 19 13" stroke="#3e1330" stroke-opacity=".75" stroke-width="1.6"/>
+  <path d="M128 83c-16 0-29 12-29 28 0 18 13 33 29 33s29-15 29-33c0-16-13-28-29-28Z" fill="url(#alloy)" stroke="#202a40" stroke-width="5"/>
+  <path d="m128 87 20 22-20 25-20-25 20-22Z" fill="url(#enamel)" stroke="#f8b0c1" stroke-opacity=".65"/>
+  <path d="m113 108 7 3m16 0 7-3" stroke="#ffe1e7" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M128 90v13m-14 49 14-10 14 10" stroke="#fff1f4" stroke-opacity=".64" stroke-linecap="round"/>
+</svg>
