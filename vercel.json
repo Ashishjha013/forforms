@@ -5,7 +5,8 @@
       "root": "apps/api",
       "framework": "express",
       "entrypoint": "src/server.ts",
-      "outputDirectory": "."
+      "buildCommand": "pnpm exec tsup --config tsup.vercel.config.ts",
+      "outputDirectory": "dist/vercel"
     },
     "web": {
       "root": "apps/web",
