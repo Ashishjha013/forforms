@@ -17,7 +17,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   }, [router, session.status]);
   if (session.status !== "authenticated")
     return (
-      <main className="cinema-stage grid min-h-svh content-center justify-items-center gap-4 p-6">
+      <main className="dark cinema-stage grid min-h-svh content-center justify-items-center gap-4 p-6">
         <ForFormsBrand />
         {session.status === "error" ? (
           <Button variant="outline" onClick={() => void refresh()}>
@@ -29,7 +29,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       </main>
     );
   return (
-    <>
+    <div className="dark min-h-svh bg-background">
       <a
         href="#workspace-content"
         className="sr-only focus:not-sr-only focus:fixed focus:z-50 focus:rounded-md focus:bg-card focus:p-3"
@@ -46,6 +46,6 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       <main id="workspace-content" tabIndex={-1} className="min-w-0 focus:outline-none">
         {children}
       </main>
-    </>
+    </div>
   );
 }

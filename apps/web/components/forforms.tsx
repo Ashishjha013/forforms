@@ -1,17 +1,18 @@
 import Image from "next/image";
+import mark from "../public/forforms-mark.svg";
 import mascot from "../public/forforms-mascot.webp";
 
 export function ForFormsBrand() {
   return (
     <span className="city-brand inline-flex items-center gap-2.5">
-      <Image src="/forforms-mark.svg" alt="" width={32} height={32} unoptimized />
+      <Image src={mark} alt="" width={32} height={32} unoptimized />
       ForForms
     </span>
   );
 }
 
 export function ForFormsMascot({ className }: { className?: string }) {
-  return <Image src={mascot} alt="" className={className} />;
+  return <Image src={mascot} alt="" className={className} unoptimized />;
 }
 
 export function WebThread({ className }: { className: string }) {

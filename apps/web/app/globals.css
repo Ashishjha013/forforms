@@ -49,10 +49,7 @@
 
 :root,
 .city-auth,
-.public-form-stage,
-.forms-workspace,
-.forms-create-dialog,
-.response-workspace {
+.public-form-stage {
   color-scheme: light;
   color: var(--foreground);
   --cinema-rim: #a91d3b;
@@ -93,9 +90,8 @@
 }
 
 .dark,
-.workspace-header,
 .workspace-account-menu,
-.builder-workspace,
+.forms-create-dialog,
 .builder-overlay {
   color-scheme: dark;
   color: var(--foreground);

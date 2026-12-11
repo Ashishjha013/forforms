@@ -37,7 +37,7 @@
   z-index: -1;
   inset: 0;
   border-radius: inherit;
-  background: url("/forforms-rooftop-edge.webp") center bottom / cover no-repeat;
+  background: url("../public/forforms-rooftop-edge.webp") center bottom / cover no-repeat;
   opacity: 0.13;
   pointer-events: none;
   content: "";
@@ -50,11 +50,11 @@
 .cinema-auth-art {
   --cinema-rim: #ec5571;
   --cinema-blue: #83b4ff;
-  background: #101c30 url("/forforms-rooftop.webp") center 46% / cover no-repeat;
+  background: #101c30 url("../public/forforms-rooftop.webp") center 46% / cover no-repeat;
 }
 
 .cinema-corner {
-  background: url("/forforms-web.svg") left top / 100% 100% no-repeat;
+  background: url("../public/forforms-web.svg") left top / 100% 100% no-repeat;
   opacity: 0.2;
 }
 
@@ -197,7 +197,7 @@
   inset: 0 0 auto auto;
   width: 3rem;
   height: 1.5rem;
-  background: url("/forforms-web.svg") right top / contain no-repeat;
+  background: url("../public/forforms-web.svg") right top / contain no-repeat;
   opacity: 0.34;
   pointer-events: none;
   content: "";

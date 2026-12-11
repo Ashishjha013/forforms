@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ForFormsSpider } from "~/components/forforms";
 import { DepthScene } from "~/components/depth-scene";
+import rooftop from "../public/forforms-rooftop.webp";
 
 export function AlloyEmblem() {
   return (
@@ -38,9 +39,7 @@ export function CityCover() {
     <figure className="city-cover">
       <picture className="city-camera" aria-hidden="true">
         <Image
-          src="/forforms-rooftop.webp"
-          width={1040}
-          height={1300}
+          src={rooftop}
           unoptimized
           alt=""
           loading="eager"

@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import "./night-city.css";
 import { GlobalProviders } from "~/providers/global";
+import mark from "../public/forforms-mark.svg";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -15,7 +16,7 @@ const geistMono = localFont({
 
 export const metadata: Metadata = {
   title: { default: "ForForms", template: "%s | ForForms" },
-  icons: { icon: "/forforms-mark.svg" },
+  icons: { icon: mark.src },
   description: "Build forms, share a public link, and review responses in ForForms.",
   openGraph: {
     siteName: "ForForms",
