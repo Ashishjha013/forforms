@@ -1,28 +1,90 @@
-# ForForms
+<h1 align="center">ForForms</h1>
 
-ForForms is a full-stack form builder with an interactive product walkthrough. Build a form, share a public link, and review the responses in a private workspace.
+<p align="center"><strong>Better questions. Clearer answers.</strong></p>
+
+<p align="center">
+  Create a form, share a public link, and review submissions in your private workspace.
+</p>
+
+<p align="center">
+  <a href="https://forforms-seven.vercel.app/"><strong>Open live demo ↗</strong></a>
+  · <a href="#tech-stack">Tech stack</a>
+  · <a href="#architecture">Architecture</a>
+  · <a href="#run-locally">Run locally</a>
+</p>
+
+<p align="center">
+  <a href="https://forforms-seven.vercel.app/">
+    <img src="./landing-page.png" alt="ForForms landing page showing an event feedback form and a response confirmation" width="100%">
+  </a>
+</p>
+
+---
 
 ## Try it
 
-1. At `/`, try the interactive walkthrough. Its sample data stays in the browser for that visit.
-2. Create an account, open **Forms**, and select **New form**. Add a question in the builder.
-3. Use **Open public form** and share that URL. Respondents can submit without an account.
-4. Return to **Responses** in the workspace to see what was submitted.
+**Explore without an account.** Open the [interactive walkthrough](https://forforms-seven.vercel.app/#build), edit the sample form, and submit a fictional answer in the public preview. Watch it appear in the response panel. The walkthrough keeps sample data in your browser for that visit.
+
+**Create a shareable form.** [Create an account](https://forforms-seven.vercel.app/signup), then follow the same flow in your workspace.
+
+| Step | What to do |
+| --- | --- |
+| **Build** | Go to **Forms → New form** and add a question. |
+| **Share** | Choose **Open public form** and share the URL. Anyone with the link can respond without an account. |
+| **Review** | Open **Responses** in your private workspace to see what was submitted. |
+
+## Tech stack
+
+| Layer | Technologies | What they handle |
+| --- | --- | --- |
+| Web | **Next.js App Router, React, TypeScript** | Landing page, interactive walkthrough, workspace, and public forms |
+| UI | **Tailwind CSS, shadcn/ui, Radix UI** | Styling and interface components |
+| API | **Express, tRPC, Zod** | HTTP server, typed procedures, and input validation |
+| API documentation | **OpenAPI, Scalar** | API reference and interactive docs |
+| Data | **PostgreSQL 15, Drizzle ORM** | Persistence, schema definitions, and checked-in SQL migrations |
+| Tooling and hosting | **pnpm, Docker Compose, Vercel** | Workspace dependencies, local PostgreSQL, and the hosted web demo |
 
 ## Architecture
 
-| Area                                                                       | Stack and responsibility                                                                                                      |
-| -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| [`apps/web`](apps/web)                                                     | Next.js App Router, React, and TypeScript. Landing page, auth screens, workspace, and public forms.                           |
-| [`apps/api`](apps/api)                                                     | Express hosts tRPC at `/trpc` and the OpenAPI API at `/api`. Interactive docs are at `/docs`.                                 |
-| [`packages/trpc`](packages/trpc), [`packages/services`](packages/services) | Shared procedures and Zod contracts, account and session handling, ownership checks, and validation against the current form. |
-| [`packages/database`](packages/database)                                   | PostgreSQL 15 with Drizzle models and checked-in SQL migrations.                                                              |
+```mermaid
+flowchart TD
+    owner["Form owner"] --> workspace["Private workspace"]
+    respondent["Respondent"] --> publicForm["Public form"]
+    workspace -->|Signed-in requests| api["Express API"]
+    publicForm -->|Account-free submissions| api
+    api --> services["Validation and form services"]
+    services --> db["PostgreSQL"]
+```
 
-Account passwords use scrypt. Sessions use HTTP-only cookies, with server-side revocation on logout. Form and response management requires ownership. A masked form field hides characters while typing, and its answers are still stored and visible to the form owner. Use fictional data in a portfolio demo and avoid collecting credentials or other sensitive information through forms.
+| Repository path | Responsibility |
+| --- | --- |
+| [`apps/web`](apps/web) | Landing page, auth screens, private workspace, and public form pages |
+| [`apps/api`](apps/api) | API entry point with tRPC, OpenAPI, interactive documentation, and a health endpoint |
+| [`packages/trpc`](packages/trpc) · [`packages/services`](packages/services) | Shared procedures and validation contracts, account and session handling, and form operations |
+| [`packages/database`](packages/database) | Database models and SQL migrations |
+
+### Engineering decisions
+
+- **Public forms, private responses.** Respondents can submit with a link. The API checks form ownership before allowing form management or access to responses.
+- **Validation against the current form.** The server checks incoming answers against the form definition it has at submission time.
+- **Sessions that can be revoked.** Account passwords are hashed with scrypt. Sessions use HttpOnly cookies, and signing out revokes the session on the server.
+
+> **Demo data.** Use fictional data in portfolio demos. A masked field hides characters while typing, and its answers are stored and visible to the form owner. Avoid collecting credentials or other sensitive information through forms.
+
+### API endpoints
+
+| Path | Purpose |
+| --- | --- |
+| `/trpc` | Typed procedures used by the web app |
+| `/api` | OpenAPI-backed HTTP endpoints |
+| `/docs` | Interactive API documentation |
+| `/health` | HTTP process health check |
 
 ## Run locally
 
-Use Node.js 20.9 or newer, pnpm 9, and Docker with Compose. Run from the repository root. On Windows PowerShell, use `pnpm.cmd` in the commands below.
+Use **Node.js 20.9+**, **pnpm 9**, and **Docker with Compose**. Run all commands from the repository root. On Windows PowerShell, use `pnpm.cmd` in place of `pnpm`.
+
+### 1. Install dependencies and start PostgreSQL
 
 ```sh
 pnpm install --frozen-lockfile
@@ -30,14 +92,32 @@ docker compose up -d postgresdb
 docker compose exec -T postgresdb pg_isready
 ```
 
-Copy [`.env.example`](.env.example) to `.env`. For the bundled local database, use the database name and credentials in [`docker-compose.yml`](docker-compose.yml), with host `127.0.0.1` and port `5433`. Set `JWT_SECRET` to a randomly generated secret. You can generate one with `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"` and paste it into your local `.env`.
+Wait for PostgreSQL to report that it is accepting connections.
+
+### 2. Configure the environment
+
+Copy [`.env.example`](.env.example) to `.env`. Set `DATABASE_URL` using the database name and credentials in [`docker-compose.yml`](docker-compose.yml), with host `127.0.0.1` and port `5433`.
+
+Generate a secret and paste the output into `JWT_SECRET` in your local `.env`.
+
+```sh
+node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
+```
+
+### 3. Apply migrations and start the app
 
 ```sh
 pnpm db:migrate
 pnpm dev:local
 ```
 
-Open [ForForms](http://localhost:3000), [API docs](http://localhost:8000/docs), or the [health check](http://localhost:8000/health). Use `localhost` for both browser-facing URLs so the session cookie and origin settings match.
+| Open | URL |
+| --- | --- |
+| ForForms | [localhost:3000](http://localhost:3000) |
+| Interactive API docs | [localhost:8000/docs](http://localhost:8000/docs) |
+| API health check | [localhost:8000/health](http://localhost:8000/health) |
+
+Use `localhost` for both browser-facing origins so cookie and origin settings match.
 
 ## Verify a release
 
@@ -48,16 +128,35 @@ pnpm build
 pnpm --filter @repo/api test:auth
 ```
 
-The auth suite requires Docker and runs the built API against disposable PostgreSQL. It applies all Drizzle migrations and checks authentication, session revocation, form ownership, public submission validation, and password hashing limits. For a browser smoke test, follow **Try it**, open the public link in an isolated browser context, and confirm the response is visible to the owner. Sign out and back in to check session handling.
+The auth suite uses Docker to run the built API against a disposable PostgreSQL database. It applies the Drizzle migrations and checks authentication, session revocation, form ownership, public submission validation, and password hashing limits.
+
+**Browser smoke test.** Create a form, open its public link in a private browsing window, and submit a fictional answer. Verify the answer appears in **Responses** in the owner's workspace. Sign out and back in to check session handling.
 
 ## Deploy
 
-- Provision PostgreSQL and set `DATABASE_URL` and a strong `JWT_SECRET` in the API environment. Keep the database credentials and signing secret server-side. Apply `pnpm db:migrate` before serving traffic. When hosting supplies environment variables directly, run `pnpm --filter @repo/database db:migrate`.
-- Host the web and API under the same HTTPS site, for example `forms.example.com` and `api.example.com`. Set `WEB_ORIGIN` to the exact web origin and `BASE_URL` to the API origin. Production cookies use `Secure` and `SameSite=Strict`. Set `NODE_ENV=production` and use the API port supplied by the host.
-- Set `NEXT_PUBLIC_API_URL` at **web build time** to the public API URL ending in `/trpc`. From the workspace root, build the packages with `pnpm --filter web build` and `pnpm --filter @repo/api build`, then start them with `pnpm --filter web start` and `pnpm --filter @repo/api start`.
-- Verify `/health`, a real database-backed form read at `/api/form/getForm?formId=<uuid>`, and the full browser flow on the deployed HTTPS origins. `/health` checks that the HTTP process is up.
+Run the web app and API on the **same HTTPS site**, for example `forms.example.com` and `api.example.com`. Production session cookies use `Secure` and `SameSite=Strict`.
+
+| Where | Variable | Value |
+| --- | --- | --- |
+| API runtime | `DATABASE_URL` | Connection string for your hosted PostgreSQL database |
+| API runtime | `JWT_SECRET` | A strong, randomly generated server-side secret |
+| API runtime | `WEB_ORIGIN` | Exact web origin, such as `https://forms.example.com` |
+| API runtime | `BASE_URL` | API origin, such as `https://api.example.com` |
+| API runtime | `NODE_ENV` | `production` |
+| Web build | `NEXT_PUBLIC_API_URL` | Public tRPC endpoint, such as `https://api.example.com/trpc` |
+
+Keep the database credentials and signing secret in the API environment and use the API port assigned by your host.
+
+1. **Migrate.** Run `pnpm db:migrate` before serving traffic. If the host injects environment variables directly, run `pnpm --filter @repo/database db:migrate`.
+2. **Build and start.** Set `NEXT_PUBLIC_API_URL` before the web build. Run each service's commands from the workspace root.
+
+   | Service | Build | Start |
+   | --- | --- | --- |
+   | Web | `pnpm --filter web build` | `pnpm --filter web start` |
+   | API | `pnpm --filter @repo/api build` | `pnpm --filter @repo/api start` |
+
+3. **Verify.** Check `/health` to confirm the HTTP process is up. Read a known form at `/api/form/getForm?formId=<uuid>` to verify database access. Repeat the browser smoke test on the deployed HTTPS origins.
 
 ## Attribution
 
-See [third-party notices and provenance](THIRD_PARTY_NOTICES.md) for included
-license terms and the current status of the original source permissions.
+See [third-party notices and provenance](THIRD_PARTY_NOTICES.md) for included license terms and the current status of the original source permissions.
